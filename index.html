@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ميزان الأثر | MIZAN / Fe</title>
+<style>
+:root{--ink:#102d39;--teal:#007a70;--gold:#efbb54;--paper:#f7f6f0;--line:#dcded7;--muted:#52676e;--mist:#e6f4ee;--sand:#fff5dc;--a:#7ee0c3;--b:#f2c260;--c:#bdcfe7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Geeza Pro",Tahoma,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d18a10;outline-offset:4px}
+[hidden]{display:none!important}bdi{display:inline-block;direction:ltr}
+.mi-wrap{max-width:1144px;margin:auto;padding:0 30px}
+#mi-top{background:#fff;border-bottom:1px solid var(--line)}
+#mi-top .mi-wrap,#mi-logo,#mi-tabs,.mi-row,.mi-legend,.mi-switch,.mi-tool{display:flex;align-items:center;gap:12px}
+#mi-top .mi-wrap,.mi-row{justify-content:space-between}
+#mi-top .mi-wrap{min-height:76px}
+#mi-logo{font-size:22px;font-weight:750;line-height:1.2;white-space:nowrap}
+#mi-logo small{display:block;font:700 10px/1.45 Arial;letter-spacing:2.35px;color:var(--teal);margin-top:4px}
+#mi-tabs{gap:5px;background:var(--paper);padding:4px;border-radius:12px}
+#mi-tabs button{border:0;background:transparent;border-radius:9px;padding:7px 19px;font-size:14px;font-weight:650;color:var(--muted)}
+#mi-tabs button[aria-pressed=true]{background:var(--ink);color:white}
+#puzzle{padding:26px 0 28px}
+#puzzle h1,#puzzle h2,#puzzle p{margin:0}
+#puzzle h1{font-size:clamp(25px,3.2vw,36px);line-height:1.35;margin:5px 0 4px;font-weight:750}
+#puzzle h2{font-size:19px;line-height:1.5}
+#puzzle p{font-size:15px}
+#puzzle .mi-note{color:var(--muted);font-size:14px}
+.mi-eyebrow{font-size:13px;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:8px}
+.mi-eyebrow:before{content:"";width:20px;height:3px;background:var(--gold)}
+.mi-tool{background:white;border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-size:14px;font-weight:650;white-space:nowrap;gap:7px}
+.mi-tool:not(:disabled):hover{background:var(--mist);border-color:var(--teal)}
+.mi-tool:disabled{opacity:.52}
+#mi-flow{border-radius:19px;background:var(--ink);color:white;padding:19px 26px 20px;margin:20px 0 16px}
+#mi-flow .mi-row{margin-bottom:14px;flex-wrap:wrap;gap:6px}
+.mi-legend{font-size:13px;color:#d7e6ea;gap:16px;flex-wrap:wrap;row-gap:3px}
+.mi-legend span{white-space:nowrap}
+.mi-legend bdi span:before,.mi-dot{display:inline-block;content:"";border-radius:50%;width:10px;height:10px;background:var(--tone);margin-left:6px}
+.mi-legend span:before{margin:0 4px 0 0}
+.mi-blend{display:grid;align-items:center;gap:20px;grid-template-columns:52px 1fr 112px}
+.mi-blend+.mi-blend{margin-top:12px}
+.mi-track{display:flex;direction:ltr;border-radius:7px;overflow:hidden}
+.mi-track span{color:var(--ink);text-align:center;background:var(--tone);font:700 15px/38px Arial,sans-serif;white-space:nowrap}
+.mi-track span+span{border-left:2px solid var(--ink)}
+.mi-value{direction:ltr;text-align:left;font:bold 34px/1 Arial;color:#fff}
+.mi-value small{color:#cee1e4;font-size:12px;font-weight:400}
+.mi-grid{display:grid;grid-template-columns:1.27fr 1fr;gap:16px}
+.mi-panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+#mi-lineup{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:17px 0 12px}
+#mi-lineup button{background:#f9faf8;border:1px solid #ced7d5;border-radius:12px;padding:12px 2px;font-size:15px;font-weight:700}
+#mi-lineup button strong{display:block;line-height:1.65;font-size:20px;color:var(--teal)}
+#mi-lineup button small{font-size:12px;font-weight:500}
+#mi-lineup button:not(:disabled):hover,#mi-lineup button.mi-best{background:var(--mist);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+#mi-lineup button.mi-read{background:var(--ink);color:white;border-color:var(--ink)}
+#mi-lineup button.mi-read strong{color:white}
+#mi-lineup button:disabled:not(.mi-read){opacity:.5}
+#mi-lineup .mi-dot{border:1px solid #102d3922}
+#mi-pick{color:var(--teal);background:var(--mist);border-color:transparent}
+#mi-pick:not(:disabled):hover{border-color:var(--teal)}
+#mi-hint:not(:empty){margin:7px 0 14px;font-size:14px;color:var(--teal)}
+.mi-switch{font-size:14px;color:var(--muted);width:fit-content;cursor:pointer;gap:8px}
+.mi-switch input{width:18px;height:18px;margin:0;accent-color:var(--teal)}
+#mi-answer{display:flex;flex-direction:column;justify-content:center;background:#e7f1ed;border-color:#cfe2d9}
+#mi-answer.mi-warn{background:var(--sand);border-color:#ebd5a5}
+#mi-number{display:flex;align-items:baseline;gap:8px;margin:4px 0;direction:ltr;justify-content:flex-end;font:bold 42px/1.3 Arial;color:var(--teal)}
+#mi-number small{font-size:15px;color:var(--muted);font-weight:500}
+.mi-warn #mi-number{color:#864500}
+#mi-conclusion{font-size:17px;font-weight:700;margin-bottom:4px}
+#mi-answer .mi-note{margin-top:9px}
+#puzzle details{margin-top:16px;background:white;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+#puzzle summary{padding:13px 22px;cursor:pointer;font-weight:650;font-size:15px}
+#puzzle summary:focus-visible{outline-offset:-4px}
+#puzzle summary small{color:var(--teal);margin-inline-start:7px;font-weight:600}
+#mi-explain{padding:0 22px 16px}
+#puzzle table{border-collapse:collapse;text-align:center;width:100%;font-size:14px;margin:10px auto}
+#puzzle th,#puzzle td{border-bottom:1px solid var(--line);padding:6px 5px}
+#puzzle th{font-weight:600;background:#f6f7f4}
+#puzzle tr.mi-out{color:#75828a;text-decoration:line-through}
+#puzzle tr:not(.mi-out) td:last-child{font-weight:700;color:var(--teal)}
+#mi-eq{font:600 15px/1.6 ui-monospace,monospace;direction:ltr;text-align:center;padding:10px 5px;background:var(--paper);border-radius:9px;margin:8px 0}
+#mi-foot{font-size:13px;color:var(--muted);margin-top:13px}
+@media(max-width:820px){
+.mi-wrap{padding:0 18px}.mi-grid{grid-template-columns:1fr}.mi-panel{padding:16px 18px}
+#mi-flow{padding:17px 18px}.mi-blend{gap:12px;grid-template-columns:36px 1fr 90px}.mi-value{font-size:28px}
+#mi-lineup button{padding:8px 2px}
+}
+@media(max-width:590px){
+.mi-wrap{padding:0 13px}#mi-top .mi-wrap{min-height:66px;gap:3px}#mi-logo{gap:5px;font-size:17px}#mi-logo small{letter-spacing:1.5px;font-size:9px}#mi-logo svg{width:33px}
+#mi-tabs{gap:1px;padding:3px;white-space:nowrap}#mi-tabs button{padding:7px 9px;font-size:12px}
+#puzzle{padding-top:18px}.mi-row{gap:6px;flex-wrap:wrap}#puzzle h1{font-size:24px}
+#mi-flow{padding:13px;margin:14px 0 12px}#mi-flow .mi-row{margin-bottom:10px}
+.mi-legend{font-size:12px;gap:9px}.mi-blend{grid-template-columns:26px 1fr 44px;font-size:14px;gap:7px}.mi-blend+.mi-blend{margin-top:8px}
+.mi-track span{font-size:12px;line-height:34px}.mi-track span+span{border-width:1px}.mi-value{font-size:24px;text-align:center}.mi-value small{display:block;font-size:10px;margin-top:2px}
+.mi-panel{padding:14px}.mi-grid{gap:12px}#puzzle h2{font-size:17px}.mi-tool{font-size:13px;padding:7px 10px}
+#mi-lineup{gap:6px;margin:12px 0}#mi-lineup button{font-size:14px}#mi-lineup button strong{font-size:17px}
+#mi-number{font-size:34px}#mi-explain{padding:0 10px 12px}#puzzle table{font-size:12px}#puzzle summary{padding:13px}
+#mi-eq{font-size:12px}
+}
+@media(max-width:365px){#mi-logo svg{display:none}.mi-track span{font-size:10px}#mi-tabs button{padding:6px}}
+#mi-answer h2{font-size:21px}
+#mi-answer #mi-number{margin:2px 0 0}
+.mi-switch+.mi-switch{margin-top:3px}
+.caseRow{display:grid;grid-template-columns:1.1fr 1fr .82fr;align-items:center;gap:2px;font-size:14px;border-top:1px solid #6c8d853d;margin-top:9px;padding-top:8px}
+.caseRow bdi{font-size:21px;font-weight:bold;text-align:center}
+.caseRow small{font-size:11px;font-weight:500}
+.caseRow strong{text-align:left}
+.miniMath{color:#445d5c;text-align:center;font-size:13px}
+#mi-lineup button.mi-read strong{color:white}
+#mi-lineup button.mi-read:hover{background:var(--ink)}
+#bench table{width:100%;border-collapse:collapse;text-align:center;font-size:15px}
+#bench tr:first-child td{background:var(--mist);color:var(--teal);font-weight:700}
+#bench th,#bench td{padding:8px 4px;border-bottom:1px solid var(--line)}
+#bench th:first-child,#bench td:first-child{text-align:right}
+#bench th{font-size:13px}
+@media(max-width:540px){.caseRow{font-size:13px}.caseRow bdi{font-size:18px}#bench table,#bench th{font-size:12px}#bench .mi-panel{padding:12px 9px}#bench td:first-child{max-width:110px}#bench th{padding:6px 2px}}
+</style>
+</head>
+<body>
+<header id="mi-top"><div class="mi-wrap">
+<div id="mi-logo">
+<svg width="43" height="46" viewBox="0 0 44 46" fill="none" aria-hidden="true">
+<path d="M22 2C19 8 5 20 5 28a17 17 0 1 0 34 0C39 20 25 8 22 2Z" fill="#102d39"/>
+<path d="M12 29h20M15 24h14M18 19h8" stroke="#82e1c2" stroke-width="2.7" stroke-linecap="round"/>
+<circle cx="22" cy="35" r="2.7" fill="#f2c260"/>
+</svg>
+<div>ميزان الأثر<small dir="ltr">MIZAN / Fe</small></div></div>
+<nav id="mi-tabs" aria-label="الأقسام"><button aria-controls="puzzle" aria-pressed="true">قرار العيّنة</button><button aria-controls="bench" aria-pressed="false">اختبار النموذج</button></nav>
+</div></header>
+<main class="mi-wrap">
+<noscript>فعّل جافاسكربت لتشغيل التجربة المحلية.</noscript>
+<section id="puzzle"><div class="mi-row"><div class="mi-eyebrow">محاكاة مثالية   ·   فحص إضافي واحد لكل حالة</div>
+<button id="mi-reset" class="mi-tool">إعادة التجربة</button></div>
+<h1>نزل الحديد من ٨ إلى ٤. هل تحسّن الخام؟</h1>
+<p>قراءة الخزّان ونسب الخلط متطابقة بين الحالتين. لو رجعنا لنِسب الخلطة الأولى، هل ينخفض الحديد في الحالتين؟</p>
+<div id="mi-flow">
+<div class="mi-row"><h2>حصّة كل خط من الكتلة</h2>
+<div class="mi-legend"><span class="mi-caption">تركيز الخطوط سابقًا <bdi>(mg/kg)</bdi></span>
+<bdi><span style="--tone:var(--a)">A = 12</span> &nbsp; <span style="--tone:var(--b)">B = 2</span> &nbsp; <span style="--tone:var(--c)">C = 2</span></bdi></div></div>
+<div class="mi-blend"><b>قبل</b><div class="mi-track"><span style="--tone:var(--a);width:60%">A 60%</span><span style="--tone:var(--b);width:20%">B 20%</span><span style="--tone:var(--c);width:20%">C 20%</span></div><div class="mi-value">8 <small>mg/kg</small></div></div>
+<div class="mi-blend"><b>بعد</b><div class="mi-track"><span style="--tone:var(--a);width:20%">A 20%</span><span style="--tone:var(--b);width:40%">B 40%</span><span style="--tone:var(--c);width:40%">C 40%</span></div><div class="mi-value">4 <small>mg/kg</small></div></div>
+</div>
+
+<div class="mi-grid">
+<div class="mi-panel">
+<div class="mi-row"><h2>أيّ عيّنة تختار؟</h2><button class="mi-tool" id="mi-pick">رشّح لي عيّنة</button></div>
+<div id="mi-lineup">
+<button style="--tone:var(--a)" id="test0">الخط <bdi>A</bdi><strong>افحص أ</strong></button>
+<button style="--tone:var(--b)" id="test1">الخط <bdi>B</bdi><strong>افحص ب</strong></button>
+<button style="--tone:var(--c)" id="test2">الخط <bdi>C</bdi><strong>افحص ج</strong></button>
+</div>
+<div id="mi-hint" aria-live="polite"></div>
+<p class="mi-note" style="margin-bottom:9px">كل اختيار يعيد التجربة من البداية بالفحص المختار وحده. لا تُجمع نتائج الفحوص.</p>
+<label class="mi-switch"><input type="checkbox" id="mi-noA">عيّنة أ غير متاحة</label>
+<label class="mi-switch"><input type="checkbox" id="mi-mismatch">التوقيت أو طريقة القياس غير قابلين للمقارنة</label>
+</div>
+<div id="mi-answer" class="mi-panel" aria-live="polite" aria-atomic="true">
+<h2 id="mi-state">ما أقدر أحكم</h2>
+<div id="mi-out"></div><p class="mi-note" id="mi-why"></p>
+</div>
+</div>
+<details id="mi-details"><summary>اكشف الحالتين وتحقّق من الحساب</summary><div id="mi-explain">
+<p>الحديد في كل خط بالملغم لكل كغم. الصفّان الأخيران حالتان بديلتان للدفعة الجديدة. عند الاختيار لا يعرف النظام تراكيز الخطوط المخفيّة.</p>
+<table><thead><tr><th>الحالة</th><th>A</th><th>B</th><th>C</th><th>الخزّان</th><th>بنسب البداية</th></tr></thead><tbody id="mi-rows"></tbody></table>
+<p>نصف الخلطة الجديدة مع نصف من أ يعيد الحصص الأولى حسابيًا. لذلك يكفي قياس أ وحده هنا، حتى لو كانت التراكيز الفعلية مختلفة عن الصفّين المعروضين.</p>
+<div id="mi-eq">0.6A + 0.2B + 0.2C = (4 + A) / 2</div>
+<p>فحص ب أو ج بقيمة س يترك مجالًا من ٢ إلى ١٢ ناقص س. قد يكفي ذلك لمعرفة الاتجاه، مثل قراءة ٧ في ج. نفترض تراكيز غير سالبة وخلطًا مثاليًا بلا ترسّب أو خطأ قياس أو بقايا من الدفعة السابقة.</p>
+</div></details>
+<footer id="mi-foot">هذه مقارنة حسابية، ولا تثبت أن إجراءً بعينه سبّب التغيّر. تظل الفحوص الإلزامية كاملة وقرار المختبر بيد المختصّين.</footer>
+</section>
+<div id="bench" hidden></div>
+</main>
+<script src="model.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),tabs=Array.from(document.querySelectorAll('#mi-tabs button'));
+tabs.forEach(t=>t.addEventListener('click',()=>tabs.forEach(q=>{const on=q===t;q.setAttribute('aria-pressed',String(on));$(q.getAttribute('aria-controls')).hidden=!on;})));
+const names=['أ','ب','ج'], samples=names.map((_,i)=>$('test'+i)), old=[.6,.2,.2], now=[.2,.4,.4], base=[12,2,2], cases=[[4,1,7],[16,1,1]];
+const mix=(x,w)=>x.reduce((a,v,i)=>a+v*w[i],0),previous=Math.round(mix(base,old)),m=4,fmt=x=>String(Math.round(x*1e6)/1e6);
+const ratio=old.map((w,i)=>w/now[i]);
+function interval(j=-1,x=0){
+  const share=j<0?0:now[j]*x, contribution=j<0?0:old[j]*x;
+  const r=ratio.filter((_,i)=>i!==j);
+  return [Math.min(...r),Math.max(...r)].map(v=>Number(fmt(contribution+(m-share)*v)));
+}
+function uncertainty(j){
+ const [lo,hi]=interval(j,0);return hi-lo;
+}
+function advice(){
+ const possible=names.map((_,i)=>i).filter(i=>i!==0||!$('mi-noA').checked);
+ const widths=possible.map(uncertainty),min=Math.min(...widths);
+ return possible.filter((j,i)=>widths[i]===min);
+}
+$('mi-rows').innerHTML=[base,...cases].map((s,i)=>'<tr>'+[i===0?'البداية':i===1?'الأولى':'الثانية',...s,fmt(mix(s,i?now:old)),fmt(mix(s,old))].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+let choice=-1,suggest=false;
+function paint(){
+ const blocked=$('mi-mismatch').checked, unavailable=$('mi-noA').checked;
+ const rec=suggest&&!blocked?advice():[];
+ samples.forEach((b,i)=>{b.disabled=blocked||(i===0&&unavailable);b.classList.toggle('mi-best',rec.includes(i));b.classList.toggle('mi-read',i===choice);b.setAttribute('aria-pressed',String(i===choice));});
+ $('mi-pick').disabled=blocked;
+ $('mi-hint').textContent=rec.length===1?'أ هو الخيار الوحيد الذي يحدّد القيمة بدقّة مهما كانت نتيجته في هذا المثال. قد يحسم ب أو ج الاتجاه في بعض الحالات فقط.':rec.length>1?'ب وج متعادلان هنا. لا تضمن أيّ منهما حسم المقارنة في كل الحالات.':'';
+ const range=interval(), state=$('mi-state'),out=$('mi-out'),why=$('mi-why');
+ $('mi-answer').classList.toggle('mi-warn',blocked||choice===1);
+ if(blocked){state.textContent='المقارنة معلّقة';out.innerHTML='';why.textContent='يجب أن يؤكّد المختبر صلاحية العيّنات وتطابق توقيتها وطريقة تحليلها قبل الترشيح.';return;}
+ if(choice<0){state.textContent='ما أقدر أحكم';out.innerHTML='<div id="mi-number">'+range.join('–')+' <small>mg/kg</small></div>';why.textContent='هذا مجال الحديد الممكن بنسب الخلط الأولى. يشمل قيماً أعلى وأقل من ٨. اختر عيّنة لتختبر ما يمكن حسمه.';return;}
+ const intervals=cases.map(s=>interval(choice,s[choice]));
+ const statuses=intervals.map(([l,h])=>h<previous?'تحسّن':l>previous?'تدهور':l===h?'ثبات':'غير محسوم');
+ state.textContent=['بعد تثبيت النسب، تحسّن هنا وتدهور هناك','نفس النتيجة في الحالتين. ما أقدر أحكم','حُسم اتجاه حالة واحدة'][choice];
+ out.innerHTML=intervals.map(([lo,hi],i)=>{
+   const exact=lo===hi, value=exact?lo:lo+'–'+hi, x=cases[i][choice], color=hi<previous?'#006855':lo>previous?'#973b24':'#805100';
+   return '<div class="caseRow"><span>'+(i?'الثانية':'الأولى')+' · '+names[choice]+' = '+x+'</span><bdi>'+value+' <small>mg/kg</small></bdi><strong style="color:'+color+'">'+statuses[i]+'</strong></div>'+(exact?'<div dir="ltr" class="miniMath">(4 + '+x+') / 2 = '+lo+'</div>':'');
+ }).join('');
+ why.textContent=['قراءة الخزان ٤ في الحالتين. عند تثبيت الحصص، انخفض الحديد ٥٠٪ في الأولى وارتفع ٢٥٪ في الثانية.','أعطى ب قراءة ١ في الحالتين. بقيت ٨ داخل المجالين. أعد التجربة واختر أ إذا كان متاحاً.','في الأولى حتى الحد الأعلى أقل من ٨. في الثانية يشمل المجال الاحتمالين.'][choice];
+}
+samples.forEach((b,i)=>b.addEventListener('click',()=>{if(!b.disabled){choice=i;suggest=false;paint()}}));
+function resetTrial(){choice=-1;suggest=false;$('mi-details').open=false;paint()}
+$('mi-reset').addEventListener('click',()=>{$('mi-noA').checked=false;$('mi-mismatch').checked=false;resetTrial()});
+$('mi-pick').addEventListener('click',()=>{choice=-1;suggest=true;$('mi-details').open=false;paint()});
+['mi-mismatch','mi-noA'].forEach(id=>$(id).addEventListener('change',resetTrial));
+paint();
+})();
+</script>
+<style>
+#bench{padding:28px 0 36px}
+#bench h1{font-size:clamp(24px,3vw,34px);line-height:1.4;margin:5px 0 6px}
+#bench p{margin:3px 0 12px;max-width:86ch}
+#bench .sub{font-size:14px;color:var(--muted)}
+#bench #b-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0 11px}
+#bench button{cursor:pointer;padding:8px 13px;border:1px solid #b8cac4;border-radius:9px;background:white;font-weight:650;font-size:14px}
+#bench button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#bench #b-choice{display:flex;gap:6px;flex-wrap:wrap}
+#bench .b-results{display:grid;grid-template-columns:1.9fr 1fr;gap:15px;align-items:stretch}
+#bench #b-insight{background:var(--ink);color:white;padding:22px;border-radius:16px}
+#bench #b-stat{font-size:46px;line-height:1.25;font-weight:730;letter-spacing:-1px;color:var(--a);margin:12px 0 5px;display:block}
+#bench #b-insight p{font-size:15px;line-height:1.8}
+#bench #b-insight .sub{color:#d1e9e5;font-size:14px}
+#bench .b-line{display:grid;grid-template-columns:180px 1fr 59px;align-items:center;gap:9px;padding:7px 0;font-size:14px}
+#bench .b-rail{background:#ecf0ef;border-radius:3px}
+#bench .b-line i{display:block;height:12px;border-radius:3px}
+#bench .b-line bdi{text-align:left;font-size:15px;font-weight:690;font-family:Arial,sans-serif}
+#bench .b-line:first-child{font-weight:700;color:var(--teal)}
+#bench details{margin-top:16px;padding:12px 18px;background:white;border:1px solid var(--line);border-radius:13px}
+#bench summary{cursor:pointer;font-weight:680}
+#bench ol{margin-bottom:4px;padding-inline-start:1.4em;font-size:15px}
+#bench li{margin:7px 0}
+#bench .foot{font-size:13px;color:var(--muted);margin:17px 0}
+@media(max-width:850px){#bench .b-results{grid-template-columns:1fr}#bench #b-stat{font-size:32px}#bench .b-line{grid-template-columns:minmax(103px,44%) 1fr 43px;gap:6px;font-size:12px}#bench .b-line bdi{font-size:13px}#bench button{font-size:13px;padding:7px 10px}#bench{padding:19px 0 24px}}
+</style>
+<script>
+(()=>{
+'use strict';
+const find=id=>document.getElementById(id);
+find("bench").innerHTML=`
+<div class="mi-eyebrow">اختبار مستقل   ·   خمسة مصادر اصطناعية</div>
+<h1>كم حالة حسمها فحص واحد بشكل صحيح؟</h1>
+<p>بعد ٥٠٠ دفعة تدريب و٤٠ دفعة للتحقق من الاستقرار، اختبرنا ٢٠٠٠ دفعة جديدة. نركّز على الحالات التي لم تحسمها قراءة المزيج. نقارن خيارات الفحص الإضافي بميزانية متساوية.</p>
+<div id="b-head"><div id="b-choice"><button id="b-normal" aria-pressed="true">نمط معتاد</button><button id="b-drift" aria-pressed="false">تغيّر تقلّبات المصادر</button></div>
+<div><button id="b-new">دفعات جديدة</button> <button id="b-start">إعادة الأصل</button></div></div>
+<aside id="b-check" style="padding:12px 17px;margin:14px 0;border-radius:12px;font-size:14px" aria-live="polite"></aside>
+<div class="b-results">
+<div class="mi-panel"><strong id="howmany"></strong>
+<div id="b-chart"></div>
+<p class="sub" style="margin-top:12px">نقارن اتجاه التغيّر بحقيقة المحاكاة. الفحص الإضافي واحد لكل حالة معلّقة، والصف الأخير يبيّن نقطة البداية.</p></div>
+<div id="b-insight" aria-live="polite"></div></div>
+<details><summary>كيف يختار النموذج العيّنة؟ ومتى يمتنع عن الحكم؟</summary>
+<ol>
+<li>نتعلّم متوسط تغيّر التركيز في كل مصدر وتقلّبه وارتباطه ببقية المصادر. نحدّث التقديرات بقراءة المزيج ونسبه، ثم نختار العيّنة التي تقلّل تباين تقدير التغيّر عند الحصص الأصلية أكثر من غيرها. نفترض تساوي تكلفة كل فحص.</li>
+<li>نترك الحالة معلّقة إذا كان مجال التقدير، أي التغيّر المقدّر زائد أو ناقص ١٫٩٦ ضعف الانحراف المعياري للنموذج، يشمل الصفر. هذا معيار توضيحي غير معاير ميدانياً، ولا يثبت نسبة ثقة بعينها. نطبّق المعيار ذاته قبل الفحص وبعده.</li>
+<li>جميع الطرق تستعمل التقدير نفسه بعد الفحص، بما فيه المعلومات التاريخية. تتغيّر طريقة اختيار الخط فقط. تفترض قاعدة التباين المتساوي الاستقلال وتساوي التباين عند اختيار الخط. قاعدة أضيق مجال تختار الخط الذي يصغّر أكبر عرض متبقٍّ لمجال التركيز بافتراض خلط مثالي. نحسب الخطأ فقط بمقارنة اتجاه التغيّر مع القيم المخفيّة.</li>
+<li>نحسب الأخطاء ضمن الحالات التي بقيت معلّقة قبل الفحص الإضافي فقط. نفترض أن دفعات التدريب والتحقق مكتملة بلا ضوضاء قياس، وأن التراكيز الابتدائية معلومة بدقة. لا تمثّل أي قاعدة هنا إجراءً مختبرياً معتمداً. قبل التطبيق يلزم اتفاق المختبر على هامش التغيّر المهم عمليّاً وتكلفة كل نوع من الأخطاء.</li>
+<li>نقارن الانحراف المعياري في ٤٠ دفعة تحقق مستقلة بقيم التدريب. إذا خرجت أي نسبة عن النطاق من النصف إلى الضعفين، نعلّق الترشيح. هذا فحص تجريبي لا يرصد كل أنواع التغيّر.</li>
+</ol></details>
+<details id="series-check"><summary>أعد الاختبار ٢٠ مرة لتقييم تكرار النتيجة</summary>
+<p class="sub" style="margin-top:12px">نثبّت التدريب ونكرّر الاختبار ٢٠ مرة في النمط المختار، بدءاً بالتجربة الأصلية ثم نضيف ١٠٠٬٠٠٠ إلى رقم البداية في كل مرّة. نضمّ فقط الحالات التي بقيت معلّقة بعد قراءة المزيج. الإجمالي يشمل التجربة الأولى.</p>
+<button id="rollup">شغّل ٢٠ تجربة</button><div id="roll-result" aria-live="polite"></div></details>
+<details><summary>افتراضات المحاكاة وإعادة إنتاج الأرقام</summary>
+<p class="sub" style="margin-top:12px">القيم الابتدائية للمصادر الخمسة بالملغم لكل كغم <bdi>[8, 5, 9, 6, 7]</bdi>. نولّد لكل مصدر معامل تغيّر لوغاريتمي طبيعي متوسطه واحد. المؤثر الغاوسي المشترك وزنه 0.4، والانحرافات اللوغاريتمية <bdi>[0.25, 0.09, 0.16, 0.23, 0.07]</bdi>، وتصبح في اختبار الضغط <bdi>[0.06, 0.28, 0.14, 0.07, 0.31]</bdi>. نولّد حصصًا من أوزان أسية مضافًا لكل منها 0.1 ثم نقسم على مجموعها. الانحراف المعياري لخطأ القياس الغاوسي 0.12 للمزيج و0.18 لعيّنة الخط. هذه افتراضات تعليمية. تستخدم المقارنة تحديثًا خطيًا وتقريبًا للتباين، والشفرة متاحة في ملف <bdi>model.js</bdi>.</p>
+<p class="sub">رقم بداية التدريب <bdi>5102026</bdi>، ورقم الاختبار الحالي <bdi id="b-seed"></bdi>.</p>
+</details>
+
+<div class="foot">ميزان الأثر &nbsp; · &nbsp; تجربة محلية لا تتصل بأي منشأة. لا تخوّل إصدار شهادة جودة أو إلغاء فحص إلزامي.</div>
+`;
+let shift=false,seed=17122026;
+function refresh(){
+ const {counts,eligible,gate}=mizanRun(shift,seed);
+ find('roll-result').innerHTML='';find('series-check').open=false;
+ const title=['ميزان الأثر','تباين متساوٍ','أكبر تغيّر في الحصة','أكبر حصة حالية','أكبر حصة مرجعية','الخط الأول دائمًا','أضيق مجال في أسوأ حالة','قبل الفحص'];
+ const n=x=>x.toLocaleString('en-US'),diff=counts[0].correct-counts[1].correct;
+ find('b-normal').setAttribute('aria-pressed',String(!shift));find('b-drift').setAttribute('aria-pressed',String(shift));
+ find('b-seed').textContent=seed;
+ find('b-check').style.background=gate.stop?'#fbe6d6':'#dbefe9';
+ find('b-check').innerHTML='<strong>'+(gate.stop?'الترشيح معلّق. الأرقام أدناه تبيّن ماذا كان سيحدث لو تجاهلنا التحذير.':'اجتاز النموذج فحص الاستقرار التجريبي.')+'</strong> '+ 'نسبة تقلّب كل خط إلى مستواه في التدريب &nbsp; <bdi>'+gate.ratio.map((x,i)=>String.fromCharCode(65+i)+' '+x.toFixed(2)+'×').join(' · ')+'</bdi>.';
+ find('howmany').textContent='حالات معلّقة قبل الفحص الإضافي  ·  '+n(eligible)+' من 2,000';
+ find('b-chart').innerHTML='<table><thead><tr><th>قاعدة الاختيار</th><th>صحيح</th><th>خاطئ</th><th>معلّق</th></tr></thead><tbody>'+[0,1,6,2,3,4,5,7].map(i=>'<tr><td>'+title[i]+'</td><td>'+n(counts[i].correct)+'</td><td>'+n(counts[i].wrong)+'</td><td>'+n(counts[i].unsure)+'</td></tr>').join('')+'</tbody></table>';
+ const d=counts[0],other=counts[1];
+ find('b-insight').innerHTML='<strong>'+(gate.stop?'لو تجاهلنا التحذير':'مقارنةً بقاعدة التباين المتساوي')+'</strong><bdi id="b-stat" style="color:'+(diff>=0?'var(--a)':'var(--gold)')+'">'+(diff>0?'+':'')+diff+'</bdi><p>الفرق في عدد الحالات التي حُسم اتجاهها بشكل صحيح عند فحص عيّنة إضافية واحدة لكل حالة.</p><p class="sub">الأحكام الخاطئة في ميزان الأثر '+d.wrong+' مقابل '+other.wrong+' لقاعدة التباين المتساوي، منها '+d.falseBetter+' مقابل '+other.falseBetter+' أُعلن فيها تحسّن بالخطأ.</p><p class="sub">هذه نتائج محاكاة. لا تمثّل وفرًا ماليًا أو أداءً ميدانيًا.</p>';
+}
+find('rollup').onclick=()=>{
+ const {pool,eligible,stops}=series(shift,20);
+ const rows=pool.map((c,i)=>'<tr><td>'+(i?'تباين متساوٍ':'ميزان الأثر')+'</td><td>'+c.correct+'</td><td>'+c.wrong+'</td><td>'+c.falseBetter+'</td><td>'+c.unsure+'</td></tr>');
+ find('roll-result').innerHTML='<p style="margin:14px 0 4px">عدد الحالات المعلّقة قبل الفحص '+eligible+' من 40000. عدد مرات تعليق الترشيح '+stops+' من 20.</p><table><thead><tr><th>القاعدة</th><th>صحيح</th><th>خاطئ</th><th>منها تحسّن خاطئ</th><th>معلّق</th></tr></thead><tbody>'+rows.join('')+'</tbody></table><p class="sub" style="margin-top:13px">'+(stops?'تُظهر الأرقام ما كان سيحدث لو تجاهلنا تحذير الاستقرار.':'حسم النموذج حالات صحيحة أكثر، لكنه أخطأ في عدد أكبر من الحالات أيضًا. يلزم الاتفاق مع المختبر على حدود الخطأ المقبولة قبل التطبيق.')+'</p>';
+};
+find('b-normal').onclick=()=>{shift=false;refresh()};
+find('b-drift').onclick=()=>{shift=true;refresh()};
+find('b-new').onclick=()=>{seed+=100000;refresh()};
+find('b-start').onclick=()=>{seed=17122026;shift=false;refresh()};
+refresh();
+})();
+</script>
+
+</body></html>
